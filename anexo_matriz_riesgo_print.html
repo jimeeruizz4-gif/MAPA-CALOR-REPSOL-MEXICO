@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Anexo — Matriz de Riesgo PLD/FT · Repsol México</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --text: #1A1917; --text-muted: #6B6A66; --text-faint: #9E9D99;
+    --border: rgba(0,0,0,0.12); --surface2: #F5F4F0;
+    --accent: #D4001A;
+    --font: 'IBM Plex Sans', sans-serif; --mono: 'IBM Plex Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font);
+    color: var(--text);
+    background: #fff;
+    font-size: 11px;
+    line-height: 1.5;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* ── PAGE SETUP ── */
+  @page { size: A4 landscape; margin: 14mm 16mm 14mm 16mm; }
+
+  .page {
+    width: 100%;
+    max-width: 257mm;
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  /* ── NO-PRINT CONTROLS ── */
+  .no-print {
+    background: #1A1917;
+    color: #fff;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    gap: 16px;
+  }
+  .no-print-left { display: flex; align-items: center; gap: 12px; }
+  .no-print p { color: rgba(255,255,255,0.6); font-size: 11px; }
+  .btn-print {
+    font-family: var(--font);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 7px 18px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-print:hover { background: #B8001A; }
+  @media print { .no-print { display: none !important; } }
+
+  /* ── PRINT AREA ── */
+  .print-area { padding: 10mm 0 6mm; }
+
+  /* ── HEADER ── */
+  .doc-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 8mm;
+    padding-bottom: 4mm;
+    border-bottom: 1.5px solid var(--text);
+  }
+  .doc-header-left { display: flex; align-items: center; gap: 10px; }
+  .logo-badge {
+    background: var(--accent);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    padding: 3px 8px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+  .doc-title { font-size: 13px; font-weight: 500; line-height: 1.3; }
+  .doc-subtitle { font-size: 10px; color: var(--text-muted); margin-top: 1px; }
+  .doc-meta { text-align: right; font-size: 9px; color: var(--text-faint); font-family: var(--mono); line-height: 1.7; }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 8.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 3mm;
+  }
+
+  /* ── MAPS LAYOUT ── */
+  .maps-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6mm;
+    margin-bottom: 6mm;
+  }
+
+  .map-box {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5mm;
+    background: #fff;
+  }
+  .map-box-title { font-size: 11px; font-weight: 500; margin-bottom: 1px; }
+  .map-box-sub { font-size: 9px; color: var(--text-muted); margin-bottom: 4mm; }
+
+  .hm-outer { display: flex; gap: 3px; align-items: flex-end; }
+  .hm-yaxis {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 8px;
+    color: var(--text-faint);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding-bottom: 22px;
+    flex-shrink: 0;
+  }
+  .hm-ylabels {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: space-between;
+    height: 200px;
+    padding-bottom: 22px;
+    flex-shrink: 0;
+  }
+  .hm-ylabel { font-size: 8px; color: var(--text-muted); text-align: right; width: 42px; line-height: 1.2; }
+  .hm-main { flex: 1; min-width: 0; }
+  .hm-grid {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 2px;
+    height: 200px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .hm-cell {
+    border-radius: 3px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    padding: 1px;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .hm-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 7px;
+    font-weight: 700;
+    font-family: var(--mono);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .hm-xlabels { display: grid; grid-template-columns: repeat(5,1fr); gap: 2px; margin-top: 3px; }
+  .hm-xlabel { font-size: 7.5px; color: var(--text-muted); text-align: center; line-height: 1.3; }
+  .hm-xtitle { text-align: center; font-size: 8px; color: var(--text-faint); margin-top: 3px; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  /* ── LEGEND ── */
+  .legend {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 4mm;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .leg-item { display: flex; align-items: center; gap: 4px; font-size: 8.5px; color: var(--text-muted); }
+  .leg-sq {
+    width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ── COMPARE + RISK LIST ── */
+  .bottom-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6mm;
+  }
+
+  .box {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4mm 5mm;
+  }
+  .box-title { font-size: 10px; font-weight: 500; margin-bottom: 3mm; padding-bottom: 2mm; border-bottom: 1px solid var(--border); }
+
+  /* Compare */
+  .comp-head-row, .comp-row {
+    display: grid;
+    grid-template-columns: 28px 1fr 60px 16px 60px;
+    gap: 5px;
+    align-items: center;
+    padding: 3px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .comp-row:last-child { border-bottom: none; }
+  .comp-head { font-size: 7.5px; color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.05em; }
+  .comp-name { font-size: 8.5px; color: var(--text-muted); line-height: 1.3; }
+  .comp-arrow { text-align: center; color: var(--text-faint); font-size: 10px; }
+
+  /* Risk list */
+  .risk-row { display: flex; gap: 6px; align-items: flex-start; padding: 3px 0; border-bottom: 1px solid var(--border); }
+  .risk-row:last-child { border-bottom: none; }
+  .risk-name { font-size: 8.5px; color: var(--text-muted); line-height: 1.4; }
+
+  /* Badge */
+  .badge {
+    font-size: 7.5px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 20px;
+    display: inline-block;
+    white-space: nowrap;
+    font-family: var(--mono);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ── FOOTER ── */
+  .doc-footer {
+    margin-top: 5mm;
+    padding-top: 3mm;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-size: 8px;
+    color: var(--text-faint);
+    font-family: var(--mono);
+  }
+</style>
+</head>
+<body>
+
+<!-- BARRA DE CONTROLES (solo pantalla) -->
+<div class="no-print">
+  <div class="no-print-left">
+    <div style="background:var(--accent);color:#fff;font-size:10px;font-weight:600;padding:3px 9px;border-radius:3px;letter-spacing:.1em">REPSOL</div>
+    <div>
+      <div style="font-size:13px;font-weight:500">Anexo — Matriz de Riesgo PLD/FT</div>
+      <p>Listo para exportar. Abre el diálogo de impresión y elige "Guardar como PDF".</p>
+    </div>
+  </div>
+  <button class="btn-print" onclick="window.print()">⬇ Exportar a PDF</button>
+</div>
+
+<!-- ÁREA DE IMPRESIÓN -->
+<div class="print-area">
+<div class="page">
+
+  <!-- ENCABEZADO -->
+  <div class="doc-header">
+    <div class="doc-header-left">
+      <div class="logo-badge">Repsol</div>
+      <div>
+        <div class="doc-title">Matriz de Riesgo — Prevención de LD/FT</div>
+        <div class="doc-subtitle">Enfoque Basado en Riesgos (EBR) · Riesgos inherentes y residuales identificados</div>
+      </div>
+    </div>
+    <div class="doc-meta">
+      <div>Código: 21-00003DC</div>
+      <div>Art. 18 VII LFPIORPI · Rec. 1 GAFI</div>
+      <div>Ámbito: México</div>
+    </div>
+  </div>
+
+  <!-- LEYENDA -->
+  <div class="legend" id="legend"></div>
+
+  <!-- MAPAS -->
+  <div class="section-label">Mapas de calor</div>
+  <div class="maps-row">
+    <div class="map-box">
+      <div class="map-box-title">Riesgo inherente</div>
+      <div class="map-box-sub">Antes de la aplicación de controles</div>
+      <div class="hm-outer">
+        <div class="hm-yaxis">Impacto</div>
+        <div class="hm-ylabels">
+          <div class="hm-ylabel">Muy bajo</div><div class="hm-ylabel">Bajo</div>
+          <div class="hm-ylabel">Medio</div><div class="hm-ylabel">Alto</div>
+          <div class="hm-ylabel">Muy alto</div>
+        </div>
+        <div class="hm-main">
+          <div class="hm-grid" id="grid-inh"></div>
+          <div class="hm-xlabels">
+            <div class="hm-xlabel">Muy baja</div><div class="hm-xlabel">Baja</div>
+            <div class="hm-xlabel">Media</div><div class="hm-xlabel">Alta</div>
+            <div class="hm-xlabel">Muy alta</div>
+          </div>
+          <div class="hm-xtitle">Probabilidad</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-box">
+      <div class="map-box-title">Riesgo residual</div>
+      <div class="map-box-sub">Después de la aplicación de controles</div>
+      <div class="hm-outer">
+        <div class="hm-yaxis">Impacto</div>
+        <div class="hm-ylabels">
+          <div class="hm-ylabel">Muy bajo</div><div class="hm-ylabel">Bajo</div>
+          <div class="hm-ylabel">Medio</div><div class="hm-ylabel">Alto</div>
+          <div class="hm-ylabel">Muy alto</div>
+        </div>
+        <div class="hm-main">
+          <div class="hm-grid" id="grid-res"></div>
+          <div class="hm-xlabels">
+            <div class="hm-xlabel">Muy baja</div><div class="hm-xlabel">Baja</div>
+            <div class="hm-xlabel">Media</div><div class="hm-xlabel">Alta</div>
+            <div class="hm-xlabel">Muy alta</div>
+          </div>
+          <div class="hm-xtitle">Probabilidad</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPARATIVA + LISTADO -->
+  <div class="bottom-row">
+    <div class="box">
+      <div class="box-title">Comparativa inherente → residual</div>
+      <div class="comp-head-row">
+        <div class="comp-head"></div>
+        <div class="comp-head">Riesgo</div>
+        <div class="comp-head" style="text-align:center">Inherente</div>
+        <div></div>
+        <div class="comp-head" style="text-align:center">Residual</div>
+      </div>
+      <div id="comp-list"></div>
+    </div>
+
+    <div class="box">
+      <div class="box-title">Riesgos identificados</div>
+      <div id="risk-list"></div>
+    </div>
+  </div>
+
+  <!-- PIE -->
+  <div class="doc-footer">
+    <span>TFM — Propuesta de actualización Manual PLD/FT · Repsol México</span>
+    <span>Elaborado conforme a LFPIORPI art. 18 VII y Recomendación 1 GAFI</span>
+  </div>
+
+</div>
+</div>
+
+<script>
+const ZONE = (p,i) => {
+  const s = p*i;
+  if(s<=2)  return {bg:'#4DB896', text:'#0D4A33', label:'Bajo'};
+  if(s<=6)  return {bg:'#F5C040', text:'#5C3A00', label:'Moderado'};
+  if(s<=12) return {bg:'#E8821A', text:'#3D1E00', label:'Alto'};
+  if(s<=20) return {bg:'#D94040', text:'#4A0808', label:'Muy alto'};
+  return           {bg:'#8B1A1A', text:'#FFE5E5', label:'Crítico'};
+};
+
+const risks = [
+  {id:'R1', name:'Operaciones en efectivo por actividad vulnerable (art. 17 LFPIORPI)', pi:3, ii:4, pr:2, ir:2},
+  {id:'R2', name:'Tercero en lista OFAC / ONU sin detección previa en due diligence',   pi:2, ii:5, pr:1, ir:3},
+  {id:'R3', name:'Cliente o usuario PEP no identificado como tal',                       pi:3, ii:5, pr:2, ir:3},
+  {id:'R4', name:'Transacciones fraccionadas para eludir umbral de aviso',               pi:3, ii:4, pr:2, ir:3},
+  {id:'R5', name:'Pagos a cuentas en paraísos fiscales o países no cooperantes',         pi:2, ii:4, pr:1, ir:3},
+  {id:'R6', name:'Omisión del aviso ante la UIF dentro del plazo legal',                 pi:2, ii:5, pr:1, ir:4},
+];
+
+// Legend
+const zones = [{bg:'#4DB896',label:'Bajo'},{bg:'#F5C040',label:'Moderado'},{bg:'#E8821A',label:'Alto'},{bg:'#D94040',label:'Muy alto'},{bg:'#8B1A1A',label:'Crítico'}];
+document.getElementById('legend').innerHTML = zones.map(z=>
+  `<div class="leg-item"><div class="leg-sq" style="background:${z.bg}"></div>${z.label}</div>`
+).join('');
+
+// Heatmaps
+function renderMap(gridId, pKey, iKey) {
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = '';
+  for(let i=5; i>=1; i--) {
+    for(let p=1; p<=5; p++) {
+      const z = ZONE(p,i);
+      const here = risks.filter(r => r[pKey]===p && r[iKey]===i);
+      const dots = here.map(r =>
+        `<div class="hm-dot" style="color:${z.text}">${r.id}</div>`
+      ).join('');
+      const cell = document.createElement('div');
+      cell.className = 'hm-cell';
+      cell.style.background = z.bg;
+      cell.innerHTML = dots;
+      grid.appendChild(cell);
+    }
+  }
+}
+renderMap('grid-inh','pi','ii');
+renderMap('grid-res','pr','ir');
+
+// Compare
+document.getElementById('comp-list').innerHTML = risks.map(r => {
+  const ci = ZONE(r.pi,r.ii), cr = ZONE(r.pr,r.ir);
+  return `<div class="comp-row">
+    <span class="badge" style="background:${cr.bg};color:${cr.text};font-size:7px">${r.id}</span>
+    <span class="comp-name">${r.name}</span>
+    <span class="badge" style="background:${ci.bg};color:${ci.text};display:block;text-align:center">${ci.label}</span>
+    <span class="comp-arrow">→</span>
+    <span class="badge" style="background:${cr.bg};color:${cr.text};display:block;text-align:center">${cr.label}</span>
+  </div>`;
+}).join('');
+
+// Risk list
+document.getElementById('risk-list').innerHTML = risks.map(r => {
+  const cr = ZONE(r.pr,r.ir);
+  return `<div class="risk-row">
+    <span class="badge" style="background:${cr.bg};color:${cr.text};font-size:7px;flex-shrink:0">${r.id}</span>
+    <span class="risk-name">${r.name}</span>
+  </div>`;
+}).join('');
+</script>
+</body>
+</html>
